@@ -1,180 +1,335 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio de Mario</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mario Sossoe, cybersécurité</title>
+<meta name="description" content="Mario SOSSOE, étudiant en Master 2 Cyberdéfense à l'INSA Hauts-de-France. Stage de fin d'études en cybersécurité, 6 mois dès février 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+/* VOICE work, a student's professional page shown to recruiters and RSSI
+   IDEA the security cycle he actually ran in his internship: watch, detect, fix, audit, report
+   PICTURE a route of five stations with the real figures, from Feedly to the report to the RSSI
+   COLOUR oxford blue band, white panels, magenta for the key figures; night #070f26
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT blue band with name, photo and route; then featured projects, filterable projects, skills, path, certifications, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--soft:light-dark(#f3f5fa,#0d1838);--ink:light-dark(#0b1630,#e8ecf7);--mut:light-dark(#55607a,#9aa6c2);--line:light-dark(#dfe4ef,#1d2a52);--band:#0b1f4b;--acc:light-dark(#c80f55,#ff4f8b);--chip:light-dark(#eef1f8,#13204a);--okb:light-dark(#e3f4ea,#12331f);--okt:light-dark(#14653a,#7fdca5);--wb:light-dark(#fdf0d8,#3a2a0c);--wt:light-dark(#8a5200,#f3c26b);--sb:light-dark(#e8ecf8,#1a2650);--stx:light-dark(#36456e,#b5c2ea)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+nav.top{background:var(--band);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #1d3270}
+nav.top .wrap{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding-block:12px}
+nav.top .logo{font:800 18px 'Red Hat Display',sans-serif;margin-right:auto;text-decoration:none}
+nav.top .logo span{color:#ff4f8b}
+nav.top a.l{text-decoration:none;color:#c9d3ee;font-size:15px}
+nav.top a.l:hover{color:#fff}
+nav.top a.cv{background:#ff4f8b;color:#1a0710;text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:6px}
+.hero{background:var(--band);color:#fff;padding-bottom:36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding-top:30px}
+h1{font:800 clamp(38px,5.4vw,60px)/1.05 'Red Hat Display',sans-serif;letter-spacing:-.02em;margin:0}
+.role{font:500 clamp(19px,2.2vw,24px)/1.3 'Red Hat Display',sans-serif;color:#dfe6fa;margin:10px 0 16px}
+.avail{display:inline-block;background:#fff;color:var(--band);font-weight:600;border-radius:6px;padding:6px 12px;margin-bottom:18px}
+.avail span{color:#c80f55}
+.lead{max-width:62ch;color:#c9d3ee;margin:0 0 20px}
+.doms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.doms li{border:1px solid #3a4f8c;color:#dfe6fa;border-radius:99px;padding:3px 12px;font-size:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid #6f82b8;color:#fff;background:none;font:inherit;cursor:pointer}
+.btn.pri{background:#ff4f8b;border-color:#ff4f8b;color:#1a0710;font-weight:600}
+.btn:hover{border-color:#fff}
+.photo{width:clamp(150px,18vw,230px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff}
+.route{background:var(--band);padding-bottom:48px}
+.route h2{color:#fff;font:700 20px 'Red Hat Display',sans-serif;margin:0 0 4px}
+.route p.sub{color:#9fb0dc;margin:0 0 20px;font-size:15px}
+.stations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.stations::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:4px;background:#ff4f8b;border-radius:2px}
+.st{position:relative;text-align:center;padding:0 8px;color:#fff}
+.dot{width:50px;height:50px;border-radius:50%;background:var(--band);border:4px solid #ff4f8b;margin:0 auto 12px;display:grid;place-items:center;font:800 18px 'Red Hat Display',sans-serif;position:relative}
+.st:last-child .dot{background:#ff4f8b;color:#1a0710}
+.st b{display:block;font:700 17px 'Red Hat Display',sans-serif}
+.st .fig{display:block;font:800 30px/1.1 'Red Hat Display',sans-serif;color:#ff8db3;margin:4px 0;white-space:nowrap}
+.st small{display:block;color:#b8c4e6;font-size:14px;line-height:1.45}
+section.band{padding-block:clamp(40px,5vw,68px)}
+section.alt{background:var(--soft)}
+h2.t{font:800 clamp(26px,3vw,34px)/1.1 'Red Hat Display',sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+p.k{color:var(--mut);margin:0 0 26px;max-width:72ch}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.about p{margin:0 0 14px;max-width:66ch}
+.quick{list-style:none;margin:0;padding:0;border-top:3px solid var(--acc)}
+.quick li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.quick li span{color:var(--mut)}
+.quick li b{text-align:right}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit}
+button.card{cursor:pointer;transition:border-color .15s}
+button.card:hover,button.card:focus-visible{border-color:var(--acc);outline:none}
+.card h3{font:700 19px/1.25 'Red Hat Display',sans-serif;margin:0}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.feat .card{border-top:4px solid var(--acc)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.badge{font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.b-done{background:var(--okb);color:var(--okt)}
+.b-wip{background:var(--wb);color:var(--wt)}
+.b-study{background:var(--sb);color:var(--stx)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tags span{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:13px;color:var(--mut)}
+.more{font-size:14px;font-weight:600;color:var(--acc)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters input,.filters select{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.filters input{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.count{color:var(--mut);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
+.sk h3{font:700 18px 'Red Hat Display',sans-serif;margin:0}
+.sk .ctx{font-size:14px;color:var(--acc);font-weight:600}
+.sk ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:15px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);max-width:860px}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl .d{font-size:14px;color:var(--mut)}
+.tl .ty{font-size:12px;font-weight:600;text-transform:none;background:var(--chip);color:var(--mut);border-radius:6px;padding:1px 8px;margin-left:8px}
+.tl b{display:block;font:700 18px/1.3 'Red Hat Display',sans-serif;margin-top:2px}
+.tl p{margin:4px 0 0;color:var(--mut);font-size:15px;max-width:70ch}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+.cert .who{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.ints{list-style:none;margin:0;padding:0}
+.ints li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ints li b{display:block;font-family:'Red Hat Display',sans-serif}
+.ints li span{color:var(--mut);font-size:15px}
+footer{background:var(--band);color:#fff;padding-block:52px}
+footer h2{font:800 clamp(26px,3vw,34px)/1.1 'Red Hat Display',sans-serif;margin:0 0 10px}
+footer p{color:#c9d3ee;margin:0 0 20px;max-width:62ch}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:24px}
+.contact a,.contact div{border:1px solid #2f4482;border-radius:10px;padding:14px 16px;text-decoration:none;display:block}
+.contact span{display:block;color:#9fb0dc;font-size:13px}
+.contact b{font-weight:600;overflow-wrap:anywhere}
+.contact a:hover{border-color:#ff4f8b}
+.small{color:#8e9bc4;font-size:14px;margin-top:30px}
+dialog{border:0;border-radius:14px;padding:0;max-width:720px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(7,15,38,.6)}
+.dlg{padding:26px 28px 28px}
+.dlg h3{font:800 24px/1.2 'Red Hat Display',sans-serif;margin:6px 0 14px}
+.dlg h4{font:700 15px 'Red Hat Display',sans-serif;margin:16px 0 4px;color:var(--acc)}
+.dlg p{margin:0}
+.dlg .x{float:right;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;width:40px;height:40px;font-size:20px;cursor:pointer}
+@media(max-width:900px){.feat{grid-template-columns:1fr}.about,.two{grid-template-columns:1fr}}
+@media(max-width:760px){nav.top a.l{display:none}.hero .wrap{grid-template-columns:1fr}.photo{order:-1;width:130px}
+.stations{grid-template-columns:1fr;gap:18px}.stations::before{left:23px;right:auto;top:10px;bottom:40px;width:4px;height:auto}
+.st{display:grid;grid-template-columns:50px minmax(0,1fr);gap:0 16px;text-align:left;padding:0}.dot{margin:0;grid-row:span 3}.st .fig{font-size:24px}.dlg{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button.card{transition:none}}
+</style>
 </head>
 <body>
-    <header>
-        <div class="logo">Mario</div>
-        <nav>
-            <ul>
-                <li><a href="#hero">Accueil</a></li>
-                <li><a href="#cursus">Cursus</a></li>
-                <li><a href="#experiences">Expériences</a></li>
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#avenir">Avenir</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><button id="theme-toggle">🌓</button></li>
-            </ul>
-        </nav>
-    </header>
-     <img src="img\profile-pic (2).png " alt="Mario SOSSOE" width="200" height="200" style="margin-left:150px;margin-top: 10px;">
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#top">M<span>S</span> · Mario SOSSOE</a>
+  <a class="l" href="#a-propos">Profil</a><a class="l" href="#projets">Projets</a><a class="l" href="#competences">Compétences</a><a class="l" href="#parcours">Parcours</a><a class="l" href="#certifications">Certifications</a><a class="l" href="#contact">Contact</a>
+  <a class="cv" href="CV_Mario_SOSSOE_cybersecurite.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+</div></nav>
 
-    <section id="hero" class="fade-in" style=" background-repeat:no-repeat; background-image:url(img\back.jpg);">
-        <h1 style="background: linear-gradient(to right, #36ecde, #000);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;">Bienvenue sur mon Portfolio</h1>
-        
-        <p style="margin-bottom: 30px ;">Je m’appelle Mario Sossoe, passionné par la cybersécurité et les réseaux. Mon parcours, depuis mon arrivée en France jusqu’à mon inscription en master cybersécurité à l’IPSSI, a été jalonné de découvertes, de défis et d’apprentissages passionnants.
-Avec une solide formation en Réseaux et Télécoms et des expériences professionnelles concrètes (analyste SOC, pentest, gestion des vulnérabilités), j’ai consolidé mes compétences et développé une véritable expertise dans la sécurisation des systèmes d’information.
-À travers ce portfolio, je vous invite à découvrir mes projets académiques, mes expériences professionnelles et mes ambitions pour l’avenir.</p>
-        <a href="#cursus" class="cta-button" >Découvrir mon parcours</a>
-    </section>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Mario SOSSOE</h1>
+    <p class="role">Étudiant en Master 2 Cyberdéfense et sécurité de l'information, INSA Hauts-de-France</p>
+    <div class="avail">Recherche un stage de fin d'études · <span>6 mois dès février 2027</span></div>
+    <p class="lead">Je m'intéresse à la sécurité opérationnelle et à la gestion des risques. Mon premier stage, dans l'équipe sécurité d'un groupe pétrolier et gazier, m'a fait travailler aux côtés du RSSI sur les vulnérabilités, les alertes EDR, l'audit de l'Active Directory et la veille sur les menaces.</p>
+    <ul class="doms"><li>Détection et réponse</li><li>Gestion des vulnérabilités</li><li>GRC et analyse de risques</li><li>Sécurité industrielle (OT)</li><li>Réseaux et systèmes</li></ul>
+    <div class="cta"><a class="btn pri" href="#projets">Voir mes projets</a><a class="btn" href="CV_Mario_SOSSOE_cybersecurite.pdf" target="_blank" rel="noopener">Télécharger mon CV</a><a class="btn" href="#contact">Me contacter</a></div>
+  </div>
+  <img class="photo" src="photo.jpg" alt="Portrait de Mario Sossoe">
+</div></header>
 
-    <section id="cursus" class="fade-in">
-    <h2>🎓 Mon Parcours</h2>
-    <div class="cursus-timeline">
-        <div class="cursus-item">
-            <h3>2022-2025 : BUT Réseaux & Télécoms - Sorbonne Paris Nord</h3>
-            <p>Spécialisation en cybersécurité et télécommunications. Projets académiques concrets (IDS, serveurs, pentest). Développement d’une expertise solide et d’une compréhension avancée des réseaux et systèmes.</p>
-        </div>
-        <div class="cursus-item">
-            <h3>2021-2022 : L2 Administration Systèmes et Sécurité Réseaux - ESIG Global Success</h3>
-            <p>Approfondissement des connaissances en systèmes d’exploitation (Linux, Windows), virtualisation, et sécurité des réseaux. Initiation à la gestion de projet et aux bonnes pratiques en cybersécurité.</p>
-        </div>
-        <div class="cursus-item">
-            <h3>2019-2021 : Baccalauréat II Série D - Lycée Notre-Dame de la Trinité</h3>
-            <p>Formation générale avec un focus sur les sciences, préparant à l’enseignement supérieur en informatique et télécoms.</p>
-        </div>
-    </div>
-</section>
+<section class="route" aria-label="Le cycle de sécurité pratiqué en stage"><div class="wrap">
+  <h2>Ce que j'ai fait chez Maurel &amp; Prom, de la veille au rapport</h2>
+  <p class="sub">Stage de 12 semaines au siège parisien d'un groupe présent dans 7 pays, de janvier à avril 2025.</p>
+  <div class="stations">
+    <div class="st"><div class="dot">1</div><b>Veille</b><span class="fig">Feedly</span><small>Système de veille et d'information sur les menaces</small></div>
+    <div class="st"><div class="dot">2</div><b>Détection</b><span class="fig">~50 / sem.</span><small>Alertes CrowdStrike Falcon analysées en premier niveau</small></div>
+    <div class="st"><div class="dot">3</div><b>Vulnérabilités</b><span class="fig">~1 800</span><small>Suivies dans ManageEngine, priorisées et corrigées</small></div>
+    <div class="st"><div class="dot">4</div><b>Audit</b><span class="fig">PingCastle</span><small>Audit de l'Active Directory et plan de remédiation</small></div>
+    <div class="st"><div class="dot">5</div><b>Rapport</b><span class="fig">RSSI</span><small>Résultats et recommandations présentés en réunion</small></div>
+  </div>
+</div></section>
 
+<section class="band" id="a-propos"><div class="wrap about">
+  <div>
+    <h2 class="t">Profil</h2>
+    <p>Je suis en dernière année du Master Cyberdéfense et sécurité de l'information (CDSI) à l'INSA Hauts-de-France, après un BUT Réseaux et télécoms parcours cybersécurité à l'IUT de Villetaneuse.</p>
+    <p>Mon stage chez Maurel &amp; Prom m'a fait découvrir le quotidien d'une équipe sécurité : tenir un parc à jour sur plusieurs pays, trier des alertes, tester la détection et expliquer les résultats au RSSI. Rédiger ces rapports et en discuter en réunion m'a appris à communiquer sur des sujets techniques.</p>
+    <p>En Master, je travaille surtout la gestion des risques (EBIOS RM, ISO 27001, NIS2) et la sécurité des systèmes industriels. Je cherche un stage qui relie les deux : la sécurité opérationnelle sur le terrain et la gouvernance qui la pilote.</p>
+  </div>
+  <ul class="quick">
+    <li><span>Disponibilité</span><b>Février 2027, 6 mois</b></li>
+    <li><span>Formation</span><b>Master 2 CDSI, INSA HdF</b></li>
+    <li><span>Expérience</span><b>Stage sécurité, Maurel &amp; Prom</b></li>
+    <li><span>Zones</span><b>Île-de-France, Hauts-de-France</b></li>
+    <li><span>Langues</span><b>Français, anglais B2</b></li>
+  </ul>
+</div></section>
 
-    <section id="experiences" class="fade-in">
-        <h2>💼 Mes Expériences Professionnelles</h2>
-        <div class="grid">
-            <div class="exp-card" onclick="showPopup('popup-willlabs')">
-                <h3>Stage - Will-Labs</h3>
-                <p style="text-decoration: underline;color: rgb(21, 106, 163);">Cliquez pour en savoir plus.</p>
-            </div>
-            <div class="exp-card" onclick="showPopup('popup-maureletprom')">
-                <h3>Stage - Maurel & Prom</h3>
-                <p style="text-decoration: underline;color: rgb(21, 106, 163);">Cliquez pour en savoir plus.</p>
-            </div>
-        </div>
-    </section>
+<section class="band alt" id="projets"><div class="wrap">
+  <h2 class="t">Projets à la une</h2>
+  <p class="k">Les trois réalisations qui me représentent le mieux. Cliquez pour ouvrir la fiche.</p>
+  <div class="feat" id="feat"></div>
 
-    <div id="popup-willlabs" class="popup">
-        <div class="popup-content">
-            <span class="close" onclick="hidePopup('popup-willlabs')">&times;</span>
-            <h3>Stage - Will-Labs</h3>
-            <p>Durant ce stage, j’ai participé à l’implémentation et la configuration d’un serveur NAS pour centraliser les données d’une PME, à la conception d’un réseau sécurisé avec configuration de routeurs, switches et points d’accès. Outils : Cisco, Debian, VirtualBox. Ce projet m’a permis d’apprendre à travailler en équipe et à garantir la sécurité et la fiabilité d’un réseau.</p>
-        </div>
-    </div>
+  <h2 class="t" style="margin-top:52px">Tous les projets</h2>
+  <p class="k">Stage, Master et BUT. Le badge indique l'état réel : réalisé, en cours, ou étudié en cours (sans mise en pratique en entreprise).</p>
+  <div class="filters"><input id="q" type="search" placeholder="Rechercher un outil, un sujet…" aria-label="Rechercher"><select id="fs" aria-label="Statut"><option value="">Tous les statuts</option><option>Réalisé</option><option>En cours</option><option>Étudié</option></select><span class="count" id="count"></span></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
 
-    <div id="popup-maureletprom" class="popup">
-        <div class="popup-content">
-            <span class="close" onclick="hidePopup('popup-maureletprom')">&times;</span>
-            <h3>Stage - Maurel & Prom</h3>
-            <p>Intégré au SOC, j’ai participé à l’analyse des alertes, à la gestion des vulnérabilités (outils : CrowdStrike, ManageEngine), et à des tests d’intrusion (Metasploit, Nessus). Ce stage m’a confronté à la réalité du terrain, m’a permis de développer mes capacités d’analyse et d’appliquer mes connaissances en cybersécurité avec rigueur et éthique.</p><img src="img/Maurel.png" alt="IDS Snort">
-        </div>
-    </div>
+<section class="band" id="competences"><div class="wrap">
+  <h2 class="t">Compétences</h2>
+  <p class="k">Pour chaque domaine, l'endroit où je l'ai pratiqué et les outils utilisés.</p>
+  <div class="skills" id="skills"></div>
+</div></section>
 
-    <section id="projets" class="fade-in">
-        <h2>📚 Projets Académiques</h2>
-        <div class="grid">
-            <div class="project-card" onclick="showPopup('popup-snort')">
-                <h3>IDS Snort</h3>
-                <p style="text-decoration: underline;color: rgb(21, 106, 163);">Cliquez pour découvrir ce projet !</p>
-            </div>
-            <div class="project-card" onclick="showPopup('popup-zentyal')">
-                <h3>Serveur Zentyal</h3>
-                <p style="text-decoration: underline;color: rgb(21, 106, 163);">Cliquez pour découvrir ce projet !</p>
-            </div>
-            <div class="project-card" onclick="showPopup('popup-radius')">
-                <h3>RADIUS sécurisé</h3>
-                <p style="text-decoration: underline;color: rgb(21, 106, 163);">Cliquez pour découvrir ce projet !</p>
-            </div>
-            <div class="project-card" onclick="showPopup('popup-gophish')">
-                <h3>Campagne Gophish</h3>
-                <p style="text-decoration: underline;color: rgb(21, 106, 163);">Cliquez pour découvrir ce projet !</p>
-            </div>
-        </div>
-    </section>
+<section class="band alt" id="parcours"><div class="wrap">
+  <h2 class="t">Parcours</h2>
+  <p class="k">Du plus récent au plus ancien.</p>
+  <ul class="tl" id="tl"></ul>
+</div></section>
 
-    <div id="popup-snort" class="popup"><div class="popup-content"><span class="close" onclick="hidePopup('popup-snort')">&times;</span><h3>IDS Snort</h3><p>Projet académique lors de la semaine de professionnalisation : mise en place d’un IDS avec Snort, d’abord via Pfsense, puis sur un serveur Ubuntu dédié. Ce projet m’a permis d’apprendre la configuration des règles de détection et la surveillance du trafic en temps réel.</p><img src="img/snort.jpg" alt="IDS Snort"></div></div>
+<section class="band" id="certifications"><div class="wrap">
+  <h2 class="t">Certifications et formations</h2>
+  <p class="k">Obtenues ou en préparation.</p>
+  <div class="certs" id="certs"></div>
+  <div class="two" style="margin-top:52px">
+    <div><h2 class="t">Au-delà de la cyber</h2><ul class="ints">
+      <li><b>Basket</b><span>Trois ans de pratique, un sport qui m'a appris le travail en équipe.</span></li>
+      <li><b>CTF</b><span>Hack The Box et Root-Me, pour pratiquer en dehors des cours.</span></li>
+      <li><b>Tuteur étudiant</b><span>À la bibliothèque universitaire de l'UPHF.</span></li>
+      <li><b>Lecture</b><span>Mangas et webtoons.</span></li>
+    </ul></div>
+    <div><h2 class="t">Langues</h2><ul class="ints">
+      <li><b>Français</b><span>Langue maternelle</span></li>
+      <li><b>Anglais</b><span>B2, lecture courante de documentation technique et d'avis de sécurité</span></li>
+    </ul></div>
+  </div>
+</div></section>
 
-    <div id="popup-zentyal" class="popup"><div class="popup-content"><span class="close" onclick="hidePopup('popup-zentyal')">&times;</span><h3>Serveur Zentyal</h3><p>Projet scolaire pendant la semaine de professionnalisation : configuration d’un serveur Zentyal pour une messagerie d’entreprise dans un environnement simulé. Ce projet m’a permis de comprendre les rouages des services réseau.</p><img src="img/zentyal.png" alt="Serveur Zentyal"></div></div>
+<footer id="contact"><div class="wrap">
+  <h2>Un stage de 6 mois à partir de février 2027 ?</h2>
+  <p>Je cherche un stage de fin d'études en cybersécurité, en sécurité opérationnelle ou en gouvernance et gestion des risques.</p>
+  <div class="cta"><a class="btn pri" href="mailto:sospaolomario@gmail.com">M'écrire</a><a class="btn" href="CV_Mario_SOSSOE_cybersecurite.pdf" target="_blank" rel="noopener">Télécharger mon CV</a></div>
+  <div class="contact">
+    <a href="mailto:sospaolomario@gmail.com"><span>E-mail</span><b>sospaolomario@gmail.com</b></a>
+    <a href="tel:+33766993958"><span>Téléphone</span><b>07 66 99 39 58</b></a>
+    <a href="https://www.linkedin.com/in/mario-sossoe" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/mario-sossoe</b></a>
+    <a href="https://github.com/Ri0-sama" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/Ri0-sama</b></a>
+    <div><span>Localisation</span><b>Île-de-France · Hauts-de-France</b></div>
+  </div>
+  <p class="small">© 2026 Mario SOSSOE</p>
+</div></footer>
 
-    <div id="popup-radius" class="popup"><div class="popup-content"><span class="close" onclick="hidePopup('popup-radius')">&times;</span><h3>RADIUS sécurisé</h3><p>Conception d’un système d’authentification sécurisé avec Pfsense, RADIUS et MySQL, pour simuler l’intégration d’un réseau sécurisé. Ce projet m’a permis de mettre en pratique les notions de sécurité réseau et d’authentification centralisée.</p><img src="img/radius (2).png" alt="RADIUS sécurisé"></div></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg" id="dbody"></div></dialog>
 
-    <div id="popup-gophish" class="popup"><div class="popup-content"><span class="close" onclick="hidePopup('popup-gophish')">&times;</span><h3>Campagne Gophish</h3><p>Projet académique supervisé : simulation d’une campagne d’hameçonnage avec Gophish, en usurpant l’identité de l’école. Ce projet m’a permis de découvrir les techniques de phishing et d’en comprendre l’impact et les mesures préventives.</p><img src="img/gophish.png" alt="Gophish"></div></div>
-
-    <section id="competences" class="fade-in">
-    <h2>🛠️ Mes Compétences</h2>
-    <div class="competence-grid">
-        <div class="competence-block">
-            <h3>🔒 Cybersécurité</h3>
-            <ul>
-                <li><strong>CrowdStrike Falcon :</strong> Analyse des alertes, gestion proactive des menaces.</li>
-                <li><strong>Snort & pfSense :</strong> Détection d’intrusions, configuration, surveillance réseau.</li>
-                <li><strong>SIEM ELK & GoAccess :</strong> Analyse et visualisation des logs en temps réel.</li>
-                <li><strong>Pentest :</strong> Utilisation de Metasploit, Nessus, Burp Suite pour évaluer et corriger les vulnérabilités.</li>
-            </ul>
-        </div>
-        <div class="competence-block">
-            <h3>🌐 Réseaux</h3>
-            <ul>
-                <li><strong>Configuration :</strong> VLAN, DHCP, DNS, NAT, VPN.</li>
-                <li><strong>Outils :</strong> Cisco, Debian, VMware pour conception et simulation.</li>
-                <li><strong>Sécurisation :</strong> Mise en place de tunnels et politiques d’accès.</li>
-            </ul>
-        </div>
-        <div class="competence-block">
-            <h3>👨‍💻 Programmation</h3>
-            <ul>
-                <li><strong>Langages :</strong> HTML, CSS, Python, Bash, notions de SQL.</li>
-                <li><strong>Automatisation :</strong> Scripts pour la sécurité et la gestion des systèmes.</li>
-            </ul>
-        </div>
-        <div class="competence-block">
-            <h3>🤝 Soft Skills</h3>
-            <ul>
-                <li><strong>Gestion de projet :</strong> Méthode Scrum, coordination et respect des délais.</li>
-                <li><strong>Communication :</strong> Rédaction claire, présentations orales.</li>
-                <li><strong>Esprit d’équipe :</strong> Adaptabilité et collaboration dans des environnements variés.</li>
-            </ul>
-        </div>
-        <div class="competence-block">
-            <h3>🎓 Certifications</h3>
-            <ul>
-                <li><strong>Mooc ANSSI :</strong> Fondamentaux de la cybersécurité.</li>
-                <li><strong>CompTIA Security+ :</strong> En préparation (2025).</li>
-                <li><strong>eJPT, OSCP, CISSP :</strong> Objectifs à moyen et long terme.</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-    <section id="avenir" class="fade-in perspective-section">
-    <h2>🚀 Mes Perspectives</h2>
-    <p>Mon ambition est de devenir un acteur clé dans le domaine de la cybersécurité. Je suis actuellement inscrit en Master Cybersécurité à l’IPSSI, que je poursuis en alternance afin de mettre en pratique mes compétences et d’acquérir une expérience concrète. Mon objectif est de devenir analyste cybersécurité ou de rejoindre un SOC pour contribuer activement à la protection des systèmes d’information.</p>
-    <p>À moyen terme, je vise le poste de **Responsable Sécurité des Systèmes d’Information (RSSI)**, où je pourrai coordonner les stratégies de sécurité, accompagner les équipes, et anticiper les menaces pour garantir la résilience des organisations.</p>
-    <p>Je suis motivé par les défis, passionné par les technologies, et prêt à évoluer constamment pour répondre aux enjeux de demain.</p>
-</section>
-
-
-    <section id="contact" class="fade-in">
-        <h2><i class="fa-solid fa-house"></i> Contact</h2>
-        <form><input type="text" placeholder="Nom"><input type="email" placeholder="Email"><textarea placeholder="Message"></textarea><button>Envoyer</button></form>
-        <div class="socials"><a href="https://www.linkedin.com/in/paolo-mario-sossoe/">Linkedin</a></div>
-    </section>
-
-    <footer style="text-align: center;"><p style="text-align: center; align-items: center; text-justify: justify-content; margin-left: 600px;">&copy; 2025 Mario. Tous droits réservés.</p></footer>
+<script>
+{
+const P=[
+{id:"vuln",feat:1,t:"Gestion des vulnérabilités d'un parc multi-pays",th:"Vulnérabilités",s:"Réalisé",ctx:"Stage · Maurel & Prom · 2025",sum:"Environ 1 800 vulnérabilités suivies dans ManageEngine, priorisées et corrigées sur les sites du groupe.",tools:["ManageEngine Endpoint Central","CVSS","CERT-FR"],
+ obj:"Réduire l'exposition du parc d'un groupe présent dans 7 pays, dont près de 700 vulnérabilités critiques au tableau de bord.",
+ dem:"Priorisation selon le score CVSS, suivi des recommandations des éditeurs et du CERT-FR, tests des correctifs sensibles sur des postes pilotes, puis déploiement planifié en dehors des heures de travail.",
+ res:"Correctifs déployés par groupes de machines et rapports de suivi par pays et par site.",
+ lim:"Travail fait en équipe et encadré : je participais à la priorisation et à la préparation des correctifs, sans décider seul des déploiements."},
+{id:"edr",feat:1,t:"Test de détection de l'EDR depuis un compte non privilégié",th:"Détection",s:"Réalisé",ctx:"Stage · Maurel & Prom · 2025",sum:"Test de reconnaissance encadré : l'équipe Falcon Complete de CrowdStrike a détecté l'activité et appelé le service IT.",tools:["CrowdStrike Falcon","Active Directory","PowerShell","EICAR"],
+ obj:"Vérifier que l'EDR et le service managé détectent un comportement suspect venant d'un simple compte utilisateur.",
+ dem:"Énumération des comptes et des droits de l'Active Directory depuis un compte sans privilèges, complétée par des tests EICAR et PowerShell, dans un cadre validé par le RSSI.",
+ res:"Détection par l'équipe Falcon Complete, qui a appelé le service IT pour signaler le comportement. Rapport transmis au RSSI sur ce qui avait été détecté, et comment.",
+ lim:"Test ponctuel et encadré, pas un test d'intrusion complet."},
+{id:"ebios",feat:1,t:"Analyse de risques EBIOS RM d'un réseau d'énergie intelligent",th:"GRC",s:"Réalisé",ctx:"Master · projet fil rouge · 2026",sum:"Les 5 ateliers d'EBIOS RM sur le réseau électrique fictif de la ville de Montfranc, jusqu'à un plan en 9 mesures.",tools:["EBIOS RM","IEC 62443","NIST CSF","NIS2"],
+ obj:"Mener une analyse de risques complète sur un système critique, du périmètre au plan de traitement.",
+ dem:"Définition du périmètre (poste source, production solaire, batteries, SCADA, compteurs communicants, bornes de recharge), cartographie de 11 parties prenantes, scénarios stratégiques et opérationnels, cotation des risques.",
+ res:"Plan d'amélioration continue de la sécurité en 9 mesures, architecture découpée en zones et conduits selon l'IEC 62443.",
+ lim:"Étude de cas académique sur une ville fictive."},
+{id:"alertes",t:"Analyse de premier niveau des alertes EDR",th:"Détection",s:"Réalisé",ctx:"Stage · Maurel & Prom · 2025",sum:"Environ 50 alertes CrowdStrike Falcon par semaine, triées entre faux positifs et alertes à remonter.",tools:["CrowdStrike Falcon"],
+ obj:"Qualifier les alertes de l'EDR pour ne remonter que ce qui méritait une action.",dem:"Lecture des détections, contexte de la machine et de l'utilisateur, remontée à l'équipe et au RSSI quand c'était nécessaire.",res:"Tri hebdomadaire des alertes et remontées documentées.",lim:"Analyse de premier niveau ; l'investigation avancée était assurée par l'équipe et le prestataire."},
+{id:"ad",t:"Audit de sécurité de l'Active Directory",th:"GRC",s:"Réalisé",ctx:"Stage · Maurel & Prom · 2025",sum:"Audit avec PingCastle et plan d'actions de remédiation présenté au RSSI.",tools:["PingCastle","Active Directory"],
+ obj:"Mesurer le niveau de sécurité de l'Active Directory et proposer des corrections.",dem:"Lancement de PingCastle, étude du modèle de notation de l'outil, analyse des écarts relevés.",res:"Écarts identifiés (comptes obsolètes, politique de mots de passe faible, chemins d'élévation de privilèges, LAPS partiellement déployé) et plan d'actions présenté au RSSI.",lim:"La mise en œuvre des corrections relevait de l'équipe après mon stage."},
+{id:"veille",t:"Système de veille et d'information sur les menaces",th:"Détection",s:"Réalisé",ctx:"Stage · Maurel & Prom · 2025",sum:"Mise en place d'une veille sur les menaces et les vulnérabilités avec Feedly.",tools:["Feedly","CERT-FR"],
+ obj:"Être informé rapidement des menaces et des vulnérabilités qui concernent le parc.",dem:"Organisation de sources de veille dans Feedly et partage des informations utiles avec l'équipe.",res:"Un suivi régulier des menaces, utilisé notamment pour prioriser les correctifs.",lim:"Veille interne, sans plateforme de threat intelligence dédiée."},
+{id:"nac",t:"Contrôle d'accès réseau : poste inconnu et règles pare-feu",th:"Réseaux",s:"Réalisé",ctx:"Stage · Maurel & Prom · 2025",sum:"Un ordinateur inconnu placé par Cisco ISE sur le réseau invité, et vérification de ce qu'il pouvait joindre.",tools:["Cisco ISE","Palo Alto"],
+ obj:"Comprendre pourquoi un poste inconnu avait été isolé et s'assurer qu'il ne pouvait rien atteindre de sensible.",dem:"Analyse de la décision de Cisco ISE, puis des règles du pare-feu Palo Alto appliquées au réseau invité.",res:"Vérification du cloisonnement entre le réseau invité et le réseau de l'entreprise.",lim:"Analyse ponctuelle d'un cas réel."},
+{id:"pme",t:"Réseau sécurisé de deux PME",th:"Réseaux",s:"Réalisé",ctx:"Will-Labs · été 2024",sum:"Participation à la mise en place du réseau de deux PME d'environ 20 salariés chacune.",tools:["Windows Server","Active Directory","DNS / DHCP","NAS"],
+ obj:"Doter deux petites entreprises d'un réseau propre et de données centralisées et protégées.",dem:"Installation d'un NAS sécurisé, configuration de Windows Server (Active Directory, DNS, DHCP) et du réseau de l'entreprise.",res:"Données centralisées, comptes gérés dans l'Active Directory.",lim:"Travail en équipe, encadré."},
+{id:"sdn",t:"Détection d'attaques réseau par machine learning sur un réseau SDN",th:"Détection",s:"En cours",ctx:"Master · projet · 2026",sum:"Attaques ARP spoofing et (D)DoS simulées, détectées par un modèle de machine learning puis bloquées automatiquement.",tools:["Mininet","POX","OpenFlow","Python","Docker"],
+ obj:"Détecter et bloquer automatiquement des attaques sur un réseau défini par logiciel.",dem:"Réseau virtuel avec Mininet et un contrôleur POX, collecte de métriques réseau, entraînement d'un modèle de classification, blocage via des règles OpenFlow. Entièrement scripté.",res:"En cours de réalisation.",lim:"Environnement de laboratoire."},
+{id:"ot",t:"Architecture en zones et conduits IEC 62443",th:"Industriel",s:"Réalisé",ctx:"Master · projet fil rouge · 2026",sum:"Découpage du réseau d'énergie de Montfranc en zones et conduits, du SCADA jusqu'aux compteurs.",tools:["IEC 62443","SCADA"],
+ obj:"Représenter et cloisonner un système industriel selon la norme IEC 62443.",dem:"Schéma d'architecture en 9 couches, identification des zones et des conduits, exigences de sécurité associées.",res:"Schéma d'architecture utilisé comme base de l'analyse EBIOS RM.",lim:"Étude de cas académique."},
+{id:"snort",t:"Détection d'intrusion avec Snort",th:"Détection",s:"Réalisé",ctx:"BUT · projet",sum:"Mise en place d'un IDS avec Snort, d'abord via pfSense puis sur un serveur Ubuntu dédié, avec des règles écrites pour un scénario réaliste.",tools:["Snort","pfSense","Ubuntu"],
+ obj:"Détecter des activités malveillantes sur un réseau.",dem:"Snort déployé d'abord sur pfSense, puis sur un serveur Ubuntu dédié ; analyse du trafic en temps réel et écriture de règles de détection personnalisées.",res:"Règles adaptées au scénario étudié et surveillance du trafic en temps réel.",lim:"Environnement de laboratoire."},
+{id:"radius",t:"Portail captif et authentification 802.1X / RADIUS",th:"Réseaux",s:"Réalisé",ctx:"BUT · projet",sum:"Authentification centralisée avec portail captif, pfSense, RADIUS et MySQL, du besoin au déploiement.",tools:["802.1X","RADIUS","pfSense","MySQL"],
+ obj:"Contrôler qui se connecte au réseau.",dem:"Recueil des besoins, conception, mise en place d'un portail captif et d'une authentification 802.1X / RADIUS.",res:"Solution déployée de bout en bout.",lim:"Projet de formation."},
+{id:"gophish",t:"Campagne d'hameçonnage simulée avec Gophish",th:"Sensibilisation",s:"Réalisé",ctx:"BUT · projet encadré",sum:"Simulation supervisée d'une campagne de phishing usurpant l'identité de l'école, pour en mesurer l'impact.",tools:["Gophish"],
+ obj:"Comprendre comment fonctionne une campagne d'hameçonnage et comment s'en protéger.",dem:"Préparation et lancement d'une campagne simulée avec Gophish, dans un cadre académique encadré.",res:"Compréhension des techniques de phishing, de leur impact et des mesures de prévention et de sensibilisation.",lim:"Exercice académique supervisé."},
+{id:"zentyal",t:"Serveur de messagerie d'entreprise avec Zentyal",th:"Réseaux",s:"Réalisé",ctx:"BUT · semaine de professionnalisation",sum:"Configuration d'un serveur Zentyal pour la messagerie d'une entreprise simulée.",tools:["Zentyal","Linux"],
+ obj:"Mettre en place les services réseau d'une petite entreprise.",dem:"Installation et configuration de Zentyal pour la messagerie, dans un environnement simulé.",res:"Messagerie fonctionnelle et meilleure compréhension des services réseau.",lim:"Environnement simulé."},
+{id:"packet",t:"Réseau d'entreprise sous Cisco Packet Tracer",th:"Réseaux",s:"Réalisé",ctx:"BUT · projet en équipe de 3",sum:"DHCP, accès SSH au routeur, ACL entre réseaux et NAT statique.",tools:["Cisco Packet Tracer","ACL","NAT","SSH","DHCP"],
+ obj:"Concevoir et sécuriser un petit réseau d'entreprise.",dem:"Adressage par DHCP, accès d'administration en SSH, ACL pour cloisonner les réseaux, NAT statique pour autoriser un poste précis.",res:"Réseau fonctionnel et cloisonné, publié sur GitHub.",lim:"Simulation Packet Tracer."},
+{id:"sipi",t:"Sécurité des procédés industriels",th:"Industriel",s:"Étudié",ctx:"Master · cours",sum:"Automates, supervision SCADA, GRAFCET et attaques connues comme Stuxnet.",tools:["SCADA","Automates","GRAFCET"],
+ obj:"Comprendre le fonctionnement et les risques des systèmes industriels.",dem:"Cours, travaux dirigés et exercices sur les architectures industrielles.",res:"Bases utilisées dans le projet EBIOS RM.",lim:"Étudié en cours, pas encore pratiqué en entreprise."},
+{id:"pca",t:"Continuité d'activité et gestion de crise",th:"GRC",s:"Étudié",ctx:"Master · cours",sum:"PCA-PRA, analyse d'impact (BIA), RTO, RPO, NIST CSF et CIS Controls.",tools:["PCA-PRA","NIST CSF","CIS Controls"],
+ obj:"Savoir préparer une organisation à un incident majeur.",dem:"Cours et études de cas.",res:"Bases réutilisées dans le plan de traitement du projet EBIOS RM.",lim:"Étudié en cours."},
+{id:"crypto",t:"Cryptographie avancée",th:"Cours",s:"Étudié",ctx:"Master · cours",sum:"Principes et usages de la cryptographie moderne.",tools:["Cryptographie"],obj:"Comprendre les mécanismes cryptographiques utilisés en sécurité.",dem:"Cours et travaux dirigés.",res:"Notions utilisées pour évaluer des choix de chiffrement.",lim:"Étudié en cours."},
+{id:"cloud",t:"Sécurité et conformité du cloud",th:"Cours",s:"Étudié",ctx:"Master · cours",sum:"Sécurité des données dans le cloud, RGPD et gestion des identités.",tools:["Cloud","RGPD","IAM"],obj:"Comprendre les enjeux de sécurité et de conformité du cloud.",dem:"Cours et travaux pratiques.",res:"Notions de cloud et de protection des données.",lim:"Étudié en cours, pas de pratique en entreprise."}
+];
+const TH=["Tous","Détection","Vulnérabilités","GRC","Industriel","Réseaux","Sensibilisation","Cours"];
+const SK=[
+{t:"Détection et réponse",c:"Stage, projets",l:["CrowdStrike Falcon (EDR)","Analyse et qualification d'alertes","Snort","Machine learning pour la détection"]},
+{t:"Gestion des vulnérabilités",c:"Stage",l:["ManageEngine Endpoint Central","Priorisation CVSS, CERT-FR","Postes pilotes, déploiement planifié","Nessus (notions)"]},
+{t:"Audit et Active Directory",c:"Stage",l:["PingCastle","Active Directory, comptes et privilèges","LAPS, politique de mots de passe"]},
+{t:"Gouvernance et risques",c:"Master, projet",l:["EBIOS Risk Manager","ISO 27001, ISO 27005","NIS2, NIST CSF","PCA-PRA"]},
+{t:"Sécurité industrielle",c:"Master, projet",l:["IEC 62443, zones et conduits","SCADA, automates","GRAFCET"]},
+{t:"Réseaux et systèmes",c:"Stage, Will-Labs, BUT",l:["Windows Server, AD, DNS, DHCP","Cisco ISE, Palo Alto","802.1X / RADIUS","Linux"]},
+{t:"Veille",c:"Stage",l:["Feedly","Avis CERT-FR et éditeurs"]},
+{t:"Développement et outils",c:"Projets",l:["Python","Docker","Mininet, POX, OpenFlow","PowerShell"]}
+];
+const TL=[
+{d:"2025 – 2027",ty:"Formation",t:"Master Cyberdéfense et sécurité de l'information",o:"INSA Hauts-de-France, Valenciennes",p:"M1 validé, M2 en cours. Analyse de risques et PCA-PRA, sécurité des procédés industriels, sécurité du cloud, cryptographie."},
+{d:"janv. – avr. 2025",ty:"Stage",t:"Stagiaire cybersécurité, Maurel & Prom",o:"Siège parisien d'un groupe pétrolier et gazier présent dans 7 pays",p:"Gestion des vulnérabilités, alertes EDR, audit Active Directory, test de détection et veille sur les menaces, aux côtés du RSSI."},
+{d:"2024 – 2025",ty:"Formation",t:"BUT Réseaux et télécoms, parcours cybersécurité",o:"IUT de Villetaneuse, Université Sorbonne Paris Nord",p:"Projets IDS Snort et 802.1X / RADIUS."},
+{d:"juin – août 2024",ty:"Expérience",t:"Assistant réseau et sécurité, Will-Labs",o:"Deux PME d'environ 20 salariés",p:"NAS sécurisé, Active Directory, configuration du réseau."},
+{d:"2022 – 2024",ty:"Formation",t:"L2 Administration systèmes et sécurité réseaux",o:"ESIG Global Success",p:""},
+{d:"En parallèle",ty:"Jobs étudiants",t:"Burger King, bibliothèque universitaire de l'UPHF, Staffmatch, Stellantis, Hôtel Jost",o:"",p:"Rigueur, travail en équipe et gestion du rythme à côté des études."}
+];
+const CE=[
+{t:"MOOC SecNumacadémie",w:"ANSSI",s:"Obtenu",b:"b-done",p:"Formation en ligne de l'ANSSI aux bases de la sécurité numérique."},
+{t:"Formation CrowdStrike Falcon",w:"Maurel & Prom, 2025",s:"Attestation",b:"b-done",p:"Formation suivie pendant le stage sur l'utilisation de l'EDR."},
+{t:"ISO/IEC 27001 Foundation",w:"Certification",s:"En préparation",b:"b-wip",p:"Préparation en cours avant le stage de fin d'études."},
+{t:"TOEIC Listening and Reading",w:"Module du Master",s:"En préparation",b:"b-wip",p:"Préparation sur GlobalExam, session de décembre 2026."}
+];
+const $=s=>document.querySelector(s);
+const E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BC={"Réalisé":"b-done","En cours":"b-wip","Étudié":"b-study"};
+const card=(p)=>`<button class="card" type="button" data-id="${E(p.id)}"><div class="meta"><span class="badge ${BC[p.s]}">${E(p.s)}</span><span>${E(p.ctx)}</span></div><h3>${E(p.t)}</h3><p>${E(p.sum)}</p><div class="tags">${p.tools.map(x=>`<span>${E(x)}</span>`).join('')}</div><span class="more">Voir la fiche →</span></button>`;
+$('#feat').innerHTML=P.filter(p=>p.feat).map(card).join('');
+let th="Tous";
+$('#chips').innerHTML=TH.map(x=>`<button type="button" data-th="${E(x)}" aria-pressed="${x===th}">${E(x)}</button>`).join('');
+function render(){const q=$('#q').value.trim().toLowerCase(),fs=$('#fs').value;
+ const l=P.filter(p=>(th==="Tous"||p.th===th)&&(!fs||p.s===fs)&&(!q||(p.t+' '+p.sum+' '+p.tools.join(' ')+' '+p.ctx).toLowerCase().includes(q)));
+ $('#grid').innerHTML=l.length?l.map(card).join(''):'<p class="k">Aucun projet ne correspond à cette recherche.</p>';
+ $('#count').textContent=l.length+' projet'+(l.length>1?'s':'');}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th=b.dataset.th;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#q').addEventListener('input',render);$('#fs').addEventListener('change',render);render();
+const dlg=$('#dlg');
+function open(id){const p=P.find(x=>x.id===id);if(!p)return;
+ $('#dbody').innerHTML=`<button class="x" type="button" aria-label="Fermer">×</button><div class="meta"><span class="badge ${BC[p.s]}">${E(p.s)}</span><span>${E(p.ctx)}</span></div><h3 id="dt">${E(p.t)}</h3><h4>Objectif</h4><p>${E(p.obj)}</p><h4>Démarche</h4><p>${E(p.dem)}</p><h4>Résultat</h4><p>${E(p.res)}</p><h4>Outils et notions</h4><div class="tags">${p.tools.map(x=>`<span>${E(x)}</span>`).join('')}</div><h4>Limites</h4><p>${E(p.lim)}</p>`;
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
+document.addEventListener('click',e=>{const c=e.target.closest('button.card');if(c)open(c.dataset.id);if(e.target.closest('.x')||e.target===dlg)dlg.close()});
+$('#skills').innerHTML=SK.map(s=>`<div class="card sk"><span class="ctx">${E(s.c)}</span><h3>${E(s.t)}</h3><ul>${s.l.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`).join('');
+$('#tl').innerHTML=TL.map(x=>`<li><span class="d">${E(x.d)}</span><span class="ty">${E(x.ty)}</span><b>${E(x.t)}</b>${x.o?`<p>${E(x.o)}</p>`:''}${x.p?`<p>${E(x.p)}</p>`:''}</li>`).join('');
+$('#certs').innerHTML=CE.map(c=>`<div class="card cert"><span class="badge ${c.b}" style="align-self:flex-start">${E(c.s)}</span><h3>${E(c.t)}</h3><span class="who">${E(c.w)}</span><p>${E(c.p)}</p></div>`).join('');
+}
+</script>
 </body>
 </html>
